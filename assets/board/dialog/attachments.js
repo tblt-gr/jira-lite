@@ -43,7 +43,29 @@ function formatFileSize(value) {
     return `${(bytes / 1_000_000).toFixed(1)} Mo`;
 }
 
-function renderImagePreview({ attachment, card, filename, href, imageViewer, listenerOptions, trans }) {
+function fullImageSources(attachment) {
+    const attachmentContent = jiraAttachmentMediaUrl(attachment.id, 'content');
+    const attachmentThumbnail = jiraAttachmentMediaUrl(attachment.id, 'thumbnail');
+
+    return Array.from(new Set([
+        attachmentContent,
+        jiraMediaUrl(attachment.content),
+        attachmentThumbnail,
+        jiraMediaUrl(attachment.thumbnail)
+    ].filter(Boolean)));
+}
+
+function renderImagePreview({
+    attachment,
+    card,
+    filename,
+    href,
+    imageDeck,
+    deckIndex,
+    imageViewer,
+    listenerOptions,
+    trans
+}) {
     const imageUrl = attachment.thumbnail || attachment.content;
     const attachmentThumbnail = jiraAttachmentMediaUrl(
         attachment.id,
@@ -62,12 +84,6 @@ function renderImagePreview({ attachment, card, filename, href, imageViewer, lis
         attachmentContent,
         jiraMediaUrl(attachment.thumbnail),
         jiraMediaUrl(attachment.content)
-    ].filter(Boolean)));
-    const fullSources = Array.from(new Set([
-        attachmentContent,
-        jiraMediaUrl(attachment.content),
-        attachmentThumbnail,
-        jiraMediaUrl(attachment.thumbnail)
     ].filter(Boolean)));
     let previewIndex = 0;
 
@@ -93,7 +109,7 @@ function renderImagePreview({ attachment, card, filename, href, imageViewer, lis
         }
 
         event.preventDefault();
-        imageViewer.open({ sources: fullSources, name: filename.textContent, href });
+        imageViewer.open({ images: imageDeck, index: deckIndex });
     }, listenerOptions);
 
     unavailable.className = 'issue-image-unavailable';
@@ -146,6 +162,7 @@ export function createAttachmentRenderer({ root, imageViewer, signal, trans }) {
             : [];
 
         container.replaceChildren();
+        const imageDeck = [];
 
         attachments.forEach(attachment => {
             const isImage = String(attachment?.mimeType || '')
@@ -170,11 +187,21 @@ export function createAttachmentRenderer({ root, imageViewer, signal, trans }) {
             card.append(header);
 
             if (isImage && (attachment.thumbnail || attachment.content)) {
+                const deckIndex = imageDeck.length;
+
+                imageDeck.push({
+                    sources: fullImageSources(attachment),
+                    name: filename.textContent,
+                    href
+                });
+
                 renderImagePreview({
                     attachment,
                     card,
                     filename,
                     href,
+                    imageDeck,
+                    deckIndex,
                     imageViewer,
                     listenerOptions,
                     trans

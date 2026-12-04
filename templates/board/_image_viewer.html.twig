@@ -1,6 +1,9 @@
 <dialog id="image-viewer" class="image-viewer">
     <div class="image-viewer-head">
-        <span id="image-viewer-title" class="image-viewer-title"></span>
+        <div class="image-viewer-meta">
+            <span id="image-viewer-title" class="image-viewer-title"></span>
+            <span id="image-viewer-counter" class="image-viewer-counter" hidden></span>
+        </div>
         <div class="image-viewer-actions">
             <a
                 id="image-viewer-open"
@@ -15,6 +18,7 @@
             </a>
             <button
                 id="image-viewer-close"
+                class="image-viewer-icon-button"
                 type="button"
                 aria-label="{{ 'common.close'|trans }}"
                 title="{{ 'common.close'|trans }}"
@@ -31,4 +35,28 @@
             {{ 'issue.preview_unavailable'|trans }}
         </span>
     </div>
+    <button
+        id="image-viewer-prev"
+        class="image-viewer-nav image-viewer-nav-prev"
+        type="button"
+        aria-label="{{ 'issue.image_prev'|trans }}"
+        title="{{ 'issue.image_prev'|trans }}"
+        hidden
+    >
+        <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M15 6l-6 6 6 6" />
+        </svg>
+    </button>
+    <button
+        id="image-viewer-next"
+        class="image-viewer-nav image-viewer-nav-next"
+        type="button"
+        aria-label="{{ 'issue.image_next'|trans }}"
+        title="{{ 'issue.image_next'|trans }}"
+        hidden
+    >
+        <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9 6l6 6-6 6" />
+        </svg>
+    </button>
 </dialog>

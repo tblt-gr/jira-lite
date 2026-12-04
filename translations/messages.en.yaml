@@ -193,6 +193,8 @@ issue.attached_file: Attached file
 issue.open_modal: Open {key} in the dialog
 issue.open_new_tab: Open {name} in a new tab
 issue.expand_image: Enlarge {name}
+issue.image_prev: Previous image
+issue.image_next: Next image
 
 refresh.error_log: Failed to refresh the board.
 refresh.failed: Automatic refresh failed.

@@ -45,6 +45,14 @@ a.issue-image-preview {
     border-bottom: 1px solid var(--border-soft);
 }
 
+.image-viewer-meta {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    flex: 1 1 auto;
+    gap: 10px;
+}
+
 .image-viewer-title {
     min-width: 0;
     overflow: hidden;
@@ -54,6 +62,17 @@ a.issue-image-preview {
     font-size: 13px;
 }
 
+.image-viewer-counter {
+    flex: 0 0 auto;
+    color: var(--text-subtle);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+}
+
+.image-viewer-counter[hidden] {
+    display: none;
+}
+
 .image-viewer-actions {
     display: flex;
     align-items: center;
@@ -61,7 +80,7 @@ a.issue-image-preview {
     gap: 8px;
 }
 
-#image-viewer-close {
+.image-viewer-icon-button {
     width: 34px;
     height: 34px;
     display: grid;
@@ -74,10 +93,66 @@ a.issue-image-preview {
     cursor: pointer;
 }
 
-#image-viewer-close:hover {
+.image-viewer-icon-button:hover:not(:disabled) {
     border-color: var(--border);
     background: var(--surface-soft);
     color: var(--text);
+}
+
+.image-viewer-icon-button:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+.image-viewer-icon-button[hidden] {
+    display: none;
+}
+
+.image-viewer-nav {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    z-index: 1;
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    margin-block: auto;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: var(--surface-raised);
+    color: var(--text-muted);
+    cursor: pointer;
+}
+
+.image-viewer-nav:hover:not(:disabled) {
+    border-color: var(--border);
+    background: var(--surface-soft);
+    color: var(--text);
+}
+
+.image-viewer-nav:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+.image-viewer-nav[hidden] {
+    display: none;
+}
+
+.image-viewer-nav-prev {
+    left: 14px;
+}
+
+.image-viewer-nav-next {
+    right: 14px;
+}
+
+.image-viewer-nav .ui-icon {
+    width: 20px;
+    height: 20px;
+    stroke-width: 2;
 }
 
 .image-viewer-body {
